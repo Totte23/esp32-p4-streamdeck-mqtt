@@ -24,7 +24,9 @@ static void event(void *arg,esp_event_base_t event_base,int32_t id,void *data)
     if(id==MQTT_EVENT_CONNECTED) {
         ESP_LOGI("mqtt", "Connected to broker; subscribing to states");
         received=expected=0; menu_offline();
-        snprintf(status_topic,sizeof(status_topic),"%s/state/+",base);
+        // "#" instead of "+": state IDs contain dots, and ioBroker.mqtt 9.6.0 (server mode)
+        // matches "+" as if dots separated levels, so it delivered only dot-free topics.
+        snprintf(status_topic,sizeof(status_topic),"%s/state/#",base);
         esp_mqtt_client_subscribe(client,status_topic,0);
         esp_mqtt_client_publish(client,availability_topic,"online",0,0,true);
         if(!++generation) ++generation;
