@@ -15,7 +15,7 @@ esp_err_t esp_mqtt_client_register_event(esp_mqtt_client_handle_t c,int id,void 
 esp_err_t esp_mqtt_client_start(esp_mqtt_client_handle_t c){(void)c;return ESP_OK;}
 esp_err_t esp_mqtt_client_destroy(esp_mqtt_client_handle_t c){(void)c;return ESP_OK;}
 int esp_mqtt_client_subscribe(esp_mqtt_client_handle_t c,const char *t,int qos)
-{(void)c;assert(!strcmp(t,"streamdeck/mini/state/+")&&qos==0);++subscriptions;return 0;}
+{(void)c;assert(!strcmp(t,"streamdeck/mini/state/#")&&qos==0);++subscriptions;return 0;}
 int esp_mqtt_client_publish(esp_mqtt_client_handle_t c,const char *t,const char *p,int n,int qos,int retain)
 {(void)c;(void)n;assert(qos==0);if(strstr(t,"/command"))assert(!retain);else assert(retain);snprintf(last_payload,sizeof(last_payload),"%s",p);++publishes;return 0;}
 void menu_offline(void){++offline_calls;}
